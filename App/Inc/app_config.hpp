@@ -112,9 +112,13 @@ constexpr float    kAdcMaxCounts           = 4095.0f;
 
 /*
  * Battery divider on PA7: V_adc = V_bat * R_bot / (R_top + R_bot)
- * Example: R_top = 20k, R_bot = 10k -> scale = 3.0
+ * Hardware: R_top = 22 kOhm (high side), R_bot = 10 kOhm (low side)
+ *   -> scale = (22 + 10) / 10 = 3.2 (8.7 V full 2S LiHV -> 2.72 V at PA7)
  */
-constexpr float    kBatDividerScale        = 3.0f;
+constexpr float    kBatDividerTopOhm       = 22000.0f;
+constexpr float    kBatDividerBotOhm       = 10000.0f;
+constexpr float    kBatDividerScale        =
+    (kBatDividerTopOhm + kBatDividerBotOhm) / kBatDividerBotOhm;
 constexpr float    kBatLowThresholdV       = 7.00f;
 constexpr float    kBatRecoverThresholdV   = 7.25f;
 constexpr float    kBatGlitchMinV          = 3.00f;

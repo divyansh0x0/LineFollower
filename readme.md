@@ -10,7 +10,7 @@ Modular C++17 / STM32CubeMX firmware for an **STM32F411CEU6** (WeAct Black Pill 
 | :--- | :--- | :--- | :--- | :--- |
 | **PA0, PA1** | Motor B Quadrature Encoder | `TIM5_CH1`, `TIM5_CH2` (`AF2`, 32-bit) | `PA0`: **No (`TC`)**<br>`PA1`: Yes (`FT`) | `PA0` is 3.3 V max; shares onboard `KEY` button on Black Pill. |
 | **PA2 – PA6** | IR Sensor Array Input (5 ch) | `ADC1_IN2` – `ADC1_IN6` (`GPIO_Analog`) | Analog: **No (3.3 V max)** | Scanned continuously with `PA7` in one circular `DMA2_Stream0` pass. |
-| **PA7** | Battery Voltage Divider (2S LiHV) | `ADC1_IN7` (`GPIO_Analog`) | **No (3.3 V max)** | Keep divided voltage <= 3.3 V. Disable via `FEATURE_BATTERY_MONITOR`. |
+| **PA7** | Battery Voltage Divider (2S LiHV) | `ADC1_IN7` (`GPIO_Analog`) | **No (3.3 V max)** | 22 kΩ high-side / 10 kΩ low-side (scale `3.2x`, 8.7 V -> 2.72 V). Disable via `FEATURE_BATTERY_MONITOR`. |
 | **PA8** | External Push Switch | `GPIO_Input` (`GPIO_PULLDOWN`) | Yes (`FT`) | Short press: Run/Stop. Long press (>= 1 s): 3 s IR calibration. |
 | **PA9, PA10** | USART to ESP8266 | `USART1_TX`, `USART1_RX` (`AF7`, 115200 8N1) | Yes (`FT`) | Direct 3.3 V UART; leaves `PA11`/`PA12` free for USB FS. |
 | **PA15, PB3** | Motor A Quadrature Encoder | `TIM2_CH1`, `TIM2_CH2` (`AF1`, 32-bit) | Yes (`FT`) | Default JTAG pins (`JTDI`/`JTDO`); keep Debug set to **SWD** (no SWO). |
@@ -61,7 +61,7 @@ LineFollower/
   * 4x quadrature resolution gives `3 * 4 * 60 = 720 counts per wheel revolution`.
 * **2S LiHV Supply:** A 2S LiHV pack (`7.6 V` nominal, `8.7 V` full) drives the motors faster than 6 V at full duty (~630–725 RPM unloaded).
   * `kDefaultMaxSpeed` caps open-loop duty (`0.85` by default) and `kMaxWheelRpm` (`700 RPM`) sets closed-loop scaling in [app_config.hpp](file:///home/divyansh/Projects/LineFollower/App/Inc/app_config.hpp).
-* **Battery Divider (`PA7`):** Set `#define FEATURE_BATTERY_MONITOR 0` in [app_config.hpp](file:///home/divyansh/Projects/LineFollower/App/Inc/app_config.hpp) to disable battery checks cleanly if your divider hardware is noisy or disconnected. When enabled, readings outside `3.0–10.0 V` are rejected as glitches, remaining samples are heavily low-pass filtered (`alpha = 0.05`), and sustained low voltage triggers a **triple-pulse** warning pattern on `PB9`.
+* **Battery Divider (`PA7`):** Uses a `22 kΩ` high-side / `10 kΩ` low-side resistor divider (`scale = 3.2`, so a full `8.7 V` 2S LiHV pack produces `2.72 V` at `PA7`, safely below `3.3 V`). Set `#define FEATURE_BATTERY_MONITOR 0` in [app_config.hpp](file:///home/divyansh/Projects/LineFollower/App/Inc/app_config.hpp) to disable battery checks cleanly if your divider hardware is noisy or disconnected. When enabled, readings outside `3.0–10.0 V` are rejected as glitches, remaining samples are heavily low-pass filtered (`alpha = 0.05`), and sustained low voltage triggers a **triple-pulse** warning pattern on `PB9`.
 
 ---
 
