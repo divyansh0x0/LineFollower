@@ -14,8 +14,8 @@
 #include <string.h>
 
 // Wi-Fi hotspot
-const char* AP_SSID = "ESP-CAR-01";
-const char* AP_PASS = ""; // Leave blank for open network, or use 8+ characters
+const char* AP_SSID = "LineFollower";
+const char* AP_PASS = "12345678"; // Leave blank for open network, or use 8+ characters
 
 // TCP Server on Port 5000
 const uint16_t SERVER_PORT = 5000;
