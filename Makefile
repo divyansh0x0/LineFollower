@@ -16,6 +16,7 @@ DEFS        := -DUSE_HAL_DRIVER -DSTM32F411xE
 INCLUDES    := \
 	-ICore/Inc \
 	-IApp/Inc \
+	-Iline_follower_ws/src/lf_core/include \
 	-IDrivers/STM32F4xx_HAL_Driver/Inc \
 	-IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy \
 	-IDrivers/CMSIS/Device/ST/STM32F4xx/Include \
@@ -36,7 +37,8 @@ LDFLAGS     := $(MCU) -T$(LDSCRIPT) --specs=nano.specs --specs=nosys.specs \
 
 C_SRCS      := $(wildcard Core/Src/*.c) \
                $(wildcard Drivers/STM32F4xx_HAL_Driver/Src/*.c)
-CXX_SRCS    := $(wildcard App/Src/*.cpp)
+CXX_SRCS    := $(wildcard App/Src/*.cpp) \
+               $(wildcard line_follower_ws/src/lf_core/src/lf_core/*.cpp)
 ASM_SRCS    := Core/Startup/startup_stm32f411ceux.s
 
 OBJS        := $(patsubst %.c,$(BUILD_DIR)/%.o,$(C_SRCS)) \

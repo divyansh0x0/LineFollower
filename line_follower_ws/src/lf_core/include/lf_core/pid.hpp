@@ -6,10 +6,10 @@
  * any other feedback loop so PID logic is never duplicated.
  */
 
-#ifndef PID_HPP
-#define PID_HPP
+#ifndef LF_CORE_PID_HPP
+#define LF_CORE_PID_HPP
 
-#include "filter.hpp"
+#include "lf_core/filter.hpp"
 
 namespace lf {
 
@@ -68,4 +68,4 @@ private:
 
 } /* namespace lf */
 
-#endif /* PID_HPP */
+#endif /* LF_CORE_PID_HPP */

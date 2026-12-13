@@ -9,7 +9,7 @@
 #include "app_entry.h"
 #include "encoder.hpp"
 #include "esp_protocol.hpp"
-#include "filter.hpp"
+#include "lf_core/filter.hpp"
 #include "io_ui.hpp"
 #include "ir_array.hpp"
 #include "motor.hpp"

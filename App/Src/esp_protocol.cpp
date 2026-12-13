@@ -6,7 +6,7 @@
 #include "esp_protocol.hpp"
 #include <cmath>
 #include <cstring>
-#include "filter.hpp"
+#include "lf_core/filter.hpp"
 #include "uart_esp.hpp"
 
 namespace lf {

@@ -7,8 +7,8 @@
  * filtering so filter logic is never duplicated.
  */
 
-#ifndef FILTER_HPP
-#define FILTER_HPP
+#ifndef LF_CORE_FILTER_HPP
+#define LF_CORE_FILTER_HPP
 
 namespace lf {
 
@@ -53,4 +53,4 @@ private:
 
 } /* namespace lf */
 
-#endif /* FILTER_HPP */
+#endif /* LF_CORE_FILTER_HPP */

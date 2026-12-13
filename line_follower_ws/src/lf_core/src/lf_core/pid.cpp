@@ -3,7 +3,7 @@
  * @brief   Reusable PID controller implementation.
  */
 
-#include "pid.hpp"
+#include "lf_core/pid.hpp"
 
 namespace lf {
 

@@ -5,7 +5,7 @@
 
 #include "motor.hpp"
 #include <cmath>
-#include "filter.hpp"
+#include "lf_core/filter.hpp"
 
 namespace lf {
 

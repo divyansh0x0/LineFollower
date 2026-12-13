@@ -8,7 +8,7 @@
 
 #include <cstdint>
 #include "app_config.hpp"
-#include "pid.hpp"
+#include "lf_core/pid.hpp"
 #include "tuner.hpp"
 
 namespace lf {

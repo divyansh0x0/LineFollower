@@ -3,8 +3,7 @@
  * @brief   Reusable signal-conditioning filters and math helpers.
  */
 
-#include "filter.hpp"
-#include <cmath>
+#include "lf_core/filter.hpp"
 
 namespace lf {
 
@@ -27,7 +26,8 @@ float mapRangef(float val, float in_min, float in_max,
                 float out_min, float out_max)
 {
     const float span = in_max - in_min;
-    if (std::fabs(span) < 1e-6f) {
+    const float abs_span = (span < 0.0f) ? -span : span;
+    if (abs_span < 1e-6f) {
         return out_min;
     }
     return out_min + ((val - in_min) / span) * (out_max - out_min);

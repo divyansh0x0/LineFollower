@@ -8,7 +8,7 @@
 
 #include <cstdint>
 #include "app_config.hpp"
-#include "filter.hpp"
+#include "lf_core/filter.hpp"
 
 namespace lf {
 

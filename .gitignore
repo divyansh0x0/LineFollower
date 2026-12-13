@@ -1,5 +1,8 @@
 # Build artifacts
 build/
+install/
+log/
+cmake-build-debug/
 Debug/
 Release/
 *.o
@@ -13,6 +16,8 @@ Release/
 *.cyclo
 
 # Editor / OS clutter
+.idea/
+.cache/
 .DS_Store
 *.swp
 *~
